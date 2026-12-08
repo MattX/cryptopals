@@ -1,7 +1,6 @@
-extern crate base64;
-extern crate openssl;
-
 mod aes;
+mod base64;
+mod challenges;
 mod evaluate;
 mod hamming;
 mod hex_io;

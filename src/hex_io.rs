@@ -4,6 +4,8 @@ use std::fs::File;
 use std::io;
 use std::io::{BufRead, BufReader, Read};
 
+use crate::base64;
+
 /// Prints an array of bytes as an hex string
 pub fn print_hex_string(data: &[u8]) {
     println!("{}", hex_to_string(data));
@@ -82,7 +84,6 @@ pub fn load_b64_from_file(filename: &str) -> Result<Box<[u8]>, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use base64;
 
     const EXAMPLE_STRING: &'static str = "49276d206b696c6c696e6720796f757220627261696e206c\
     696b65206120706f69736f6e6f7573206d757368726f6f6d";
@@ -96,14 +97,6 @@ mod tests {
                 114, 97, 105, 110, 32, 108, 105, 107, 101, 32, 97, 32, 112, 111, 105, 115, 111,
                 110, 111, 117, 115, 32, 109, 117, 115, 104, 114, 111, 111, 109
             ][..]
-        )
-    }
-
-    #[test]
-    fn challenge_1() {
-        assert_eq!(
-            base64::encode(&hex_string_to_bytes(EXAMPLE_STRING).unwrap()),
-            "SSdtIGtpbGxpbmcgeW91ciBicmFpbiBsaWtlIGEgcG9pc29ub3VzIG11c2hyb29t"
         )
     }
 }
